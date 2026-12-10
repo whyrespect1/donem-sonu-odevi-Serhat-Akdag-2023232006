@@ -1,0 +1,108 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 120.2,
+      "max": 537.0,
+      "medyan": 314.35
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 297.1,
+      "medyan": 74.55
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 199.9,
+      "medyan": 26.15
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.1,
+      "max": 224.7,
+      "medyan": 175.1
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 19.98,
+      "medyan": 7.65
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 820.4,
+      "max": 1354.8,
+      "medyan": 1062.0500000000002
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 465.7,
+      "max": 859.7,
+      "medyan": 642.75
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 56.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 4.141990072081274,
+    "rmse": 5.2350347236107675,
+    "r2": 0.914610301458989
+  },
+  "taban": {
+    "mae": 14.97435765625,
+    "rmse": 17.935844476792923,
+    "r2": -0.0023283309371027183
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "hedef_donusumu": "yok",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.85,
+    "min_samples_leaf": 3
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi yalnızca 400 yapay beton karışımı örneğinden oluşur; eğitim aralığının dışındaki aşırı katkı oranlarında veya çok ileri kür yaşlarında tahmin hatası artabilir.",
+    "Model yalnızca bileşen kütlelerini ve numune yaşını dikkate alır; çimento sınıfı (CEM I/II), kür sıcaklığı, nem ve agrega granülometrisi gibi etkenler tahmine dahil değildir.",
+    "Gerçek şantiye ve laboratuvar koşullarında döküm ve sıkıştırma kalitesindeki değişimler nedeniyle model sonuçları doğrudan mühendislik tasarımı yerine ön değerlendirme amacıyla kullanılmalıdır."
+  ],
+  "veri_ozeti": "5025ba92a6e2a1e3fe46f67aa2ef736eb8eb5c0cb840a21b81821a35d36d24f8",
+  "paket_no": 2023232006,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}

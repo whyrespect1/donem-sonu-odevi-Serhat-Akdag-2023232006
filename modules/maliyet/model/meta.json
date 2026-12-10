@@ -1,0 +1,94 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 303.0,
+      "max": 3494.0,
+      "medyan": 1827.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 8.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2020.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Mersin"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 13287989.822643638,
+    "rmse": 20851252.15495546,
+    "r2": 0.911630395557823
+  },
+  "taban": {
+    "mae": 55842977.4375,
+    "rmse": 70259756.58663207,
+    "r2": -0.0033487460077641362
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "subsample": 0.85,
+    "min_samples_leaf": 3
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi yalnızca 400 yapay projeden oluşur; eğitim aralığının dışındaki aşırı büyük alanlarda veya çok yüksek kat sayılarında tahmin hatası artabilir.",
+    "Model yalnızca inşaat alanı, kat sayısı, yapım yılı, zemin sınıfı ve şehir değişkenlerini görür; taşıyıcı sistem türü, cephe kalitesi ve güncel piyasa dalgalanmaları tahmine dahil değildir.",
+    "Eğitim setinde bulunmayan yeni bir şehir veya farklı zemin sınıfı girildiğinde model ortalama etki üzerinden genelleme yapar ve sapma oluşabilir."
+  ],
+  "veri_ozeti": "c1f4154b5f3d3416abc3603492f4f9fbc84f703fad330bf287633ba9a69be8c1",
+  "paket_no": 2023232006,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}

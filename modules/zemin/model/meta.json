@@ -1,0 +1,92 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.9,
+      "max": 119.3,
+      "medyan": 29.8
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 38.0,
+      "medyan": 10.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 19.8,
+      "max": 163.0,
+      "medyan": 86.4
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.8456591639871383,
+    "recall_pozitif": 0.8859649122807017,
+    "precision_pozitif": 0.7426470588235294
+  },
+  "taban": {
+    "accuracy": 0.6334405144694534,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Lojistik regresyon",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "cv": "GroupKFold(5) [sondaj_no]",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  "n_egitim": 311,
+  "sinirlar": [
+    "Eğitim verisi yaklaşık 300 yapay sondaj tabakası kaydından oluşur; eğitim aralığının dışındaki aşırı derinlik, çok düşük SPT N1_60 veya yüksek PGA değerlerinde tahmin hatası artabilir.",
+    "Model yalnızca SPT ve temel gerilme parametrelerini dikkate alır; deprem büyüklüğü (Mw), kil içeriği (plastisite indeksi) ve ince tabaka geçiş etkileri tahmine dahil değildir.",
+    "Yapay simüle verilerle eğitildiği için gerçek geoteknik projelerde nihai sıvılaşma tahkiki yerine yalnızca ön tarama aracı olarak değerlendirilmelidir."
+  ],
+  "veri_ozeti": "76eda6166aebc3a70c358b72c87c99853b9f309806769d82f715d203b4649607",
+  "paket_no": 2023232006,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}

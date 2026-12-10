@@ -1,0 +1,90 @@
+{
+  "modul": "sure",
+  "baslik": "Yapım Süresi Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sure_ay",
+  "birim": "ay",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 310.0,
+      "max": 3496.0,
+      "medyan": 1758.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 8.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Ankara"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 1.9578737129117898,
+    "rmse": 2.522895973654561,
+    "r2": 0.8563494421163802
+  },
+  "taban": {
+    "mae": 5.4915453124999996,
+    "rmse": 6.690870196347781,
+    "r2": -0.010354636649406723
+  },
+  "algoritma": "Ridge",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "yok",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "alpha": 1.0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi yalnızca 400 yapay inşaat projesinden oluşur; eğitim aralığının dışındaki çok büyük ölçekli veya çok katlı yapılarda süre sapması artabilir.",
+    "Model yalnızca alan, kat sayısı, yapım yılı, zemin sınıfı ve şehir bilgisini kullanır; şantiye ekip kapasitesi, mevsimsel hava koşulları, ruhsat ve tedarik gecikmeleri tahmine dahil değildir.",
+    "Eğitim setinde yer almayan farklı bir şehir girildiğinde model şehir etkisini sıfır kabul ederek genel ortalama üzerinden tahmin yapar."
+  ],
+  "veri_ozeti": "bbf562063de0ecba28a62f9f97e3b89044e5e2d13fd06369ba1fb9dee30b51e8",
+  "paket_no": 2023232006,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}

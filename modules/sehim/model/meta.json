@@ -1,0 +1,101 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "HEA"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.2,
+      "max": 12.0,
+      "medyan": 7.3
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.1,
+      "max": 79.9,
+      "medyan": 41.349999999999994
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.9,
+      "medyan": 59.85
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.23
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.53
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 4.269702322783356,
+    "rmse": 7.335987984242263,
+    "r2": 0.9125928344857668
+  },
+  "taban": {
+    "mae": 18.698029640625,
+    "rmse": 24.824883006269904,
+    "r2": -0.0009312192145756182
+  },
+  "algoritma": "Ridge + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "alpha": 1.0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Sehim hesabı açıklığın dördüncü kuvveti ve kesit yüksekliğinin küpüyle doğrusal olmayan biçimde değiştiğinden, eğitim aralığı dışındaki çok uzun açıklık veya narin kesitlerde hata büyüyebilir.",
+    "Model yalnızca basit mesnetli tipik malzeme ve kesit kabullerine göre üretilmiş 400 yapay örneği öğrenir; farklı mesnet koşulları, çatlamış kesit davranışı ve sünme etkileri tahmine dahil değildir.",
+    "Eğitim verisinde bulunmayan yeni bir malzeme veya kesit tipi girildiğinde model ortalama kategorik etki üzerinden yaklaşık sonuç üretir."
+  ],
+  "veri_ozeti": "8fa084e5823d3a259ec49f843052153c0773d40035b067f5e27eded21f7a6481",
+  "paket_no": 2023232006,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
